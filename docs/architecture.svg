@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>FoundIt software architecture: layered client-server</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1B1640"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5B5779"/></marker>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+
+  <!-- users -->
+  <g font-size="13" fill="#1B1640">
+    <rect x="20" y="40" width="150" height="190" rx="14" fill="#F6F2FF" stroke="#C9B8F5"/>
+    <text x="95" y="66" text-anchor="middle" font-weight="700">Users</text>
+    <text x="95" y="96" text-anchor="middle">Owner</text>
+    <text x="95" y="120" text-anchor="middle">Finder</text>
+    <text x="95" y="144" text-anchor="middle">Security officer</text>
+    <text x="95" y="178" text-anchor="middle" font-size="11.5" fill="#5B5779">phone or laptop,</text>
+    <text x="95" y="194" text-anchor="middle" font-size="11.5" fill="#5B5779">any modern browser</text>
+  </g>
+  <line x1="170" y1="135" x2="208" y2="135" stroke="#1B1640" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 1 presentation -->
+  <rect x="210" y="20" width="560" height="140" rx="14" fill="#EFE7FF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="228" y="46" font-size="15" font-weight="800" fill="#5B21B6">1  Presentation layer · frontend (runs in the browser)</text>
+  <g font-size="12.5" fill="#1B1640">
+    <rect x="228" y="60" width="250" height="86" rx="10" fill="#fff" stroke="#DCCDFB"/>
+    <text x="240" y="80" font-weight="700">frontend/js/views/</text>
+    <text x="240" y="99">home · lost (filters) · claim</text>
+    <text x="240" y="117">case (code, chat) · found · officer</text>
+    <text x="240" y="135" fill="#5B5779">HTML, CSS, JavaScript modules</text>
+    <rect x="492" y="60" width="262" height="86" rx="10" fill="#fff" stroke="#DCCDFB"/>
+    <text x="504" y="80" font-weight="700">ui.js · api.js</text>
+    <text x="504" y="99">navigation, rendering, toasts</text>
+    <text x="504" y="117">REST client with Bearer token</text>
+    <text x="504" y="135" fill="#5B5779">polls notifications (12 s), chat (3 s)</text>
+  </g>
+
+  <!-- http arrow -->
+  <line x1="490" y1="160" x2="490" y2="206" stroke="#1B1640" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="502" y="188" font-size="12.5" fill="#1B1640" font-weight="700">HTTPS · REST · JSON</text>
+
+  <!-- server -->
+  <rect x="190" y="208" width="600" height="420" rx="18" fill="#FAFAFD" stroke="#1E1846" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="206" y="232" font-size="13" font-weight="800" fill="#1E1846">FastAPI server (Python, Uvicorn) on Render free plan · also serves the frontend</text>
+
+  <!-- 2 API -->
+  <rect x="210" y="244" width="560" height="104" rx="14" fill="#E0F6FD" stroke="#0B6C8C" stroke-width="2"/>
+  <text x="228" y="268" font-size="15" font-weight="800" fill="#0B6C8C">2  API layer · routers/ (controllers)</text>
+  <g font-size="12.5" fill="#1B1640">
+    <text x="228" y="290">auth · photos · reports (found, search, saved searches) · claims · cases (chat) ·</text>
+    <text x="228" y="308">notifications · officer   — 44 endpoints, auto-documented at /docs</text>
+    <text x="228" y="330" fill="#0B6C8C" font-weight="700">schemas.py: Pydantic validation   ·   security.py: sign-in and roles (member / officer)</text>
+  </g>
+  <line x1="490" y1="348" x2="490" y2="366" stroke="#1B1640" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 3 services -->
+  <rect x="210" y="368" width="560" height="132" rx="14" fill="#FFE8E8" stroke="#C7344A" stroke-width="2"/>
+  <text x="228" y="392" font-size="15" font-weight="800" fill="#C7344A">3  Service layer · services/ (business rules)</text>
+  <g font-size="12" fill="#1B1640">
+    <rect x="228" y="402" width="168" height="84" rx="10" fill="#fff" stroke="#F7C3C3"/>
+    <text x="238" y="421" font-weight="700">workflow.py</text>
+    <text x="238" y="439">claims, cases, codes,</text>
+    <text x="238" y="456">timeline, notifications</text>
+    <text x="238" y="474" fill="#5B5779">serializers.py (privacy)</text>
+    <rect x="404" y="402" width="168" height="84" rx="10" fill="#fff" stroke="#F7C3C3"/>
+    <text x="414" y="421" font-weight="700">Rules (no AI)</text>
+    <text x="414" y="439">matching.py: 4 filters</text>
+    <text x="414" y="456">ownership.py: where, when</text>
+    <text x="414" y="474">privacy.py: hide contacts</text>
+    <rect x="580" y="402" width="174" height="84" rx="10" fill="#fff" stroke="#7C3AED" stroke-width="2"/>
+    <text x="590" y="421" font-weight="700" fill="#5B21B6">ai.py + photos.py</text>
+    <text x="590" y="439">1. photo → type, colour</text>
+    <text x="590" y="456">2. similar items, only</text>
+    <text x="590" y="474">    when filters find nothing</text>
+  </g>
+  <line x1="490" y1="500" x2="490" y2="518" stroke="#1B1640" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- 4 data -->
+  <rect x="210" y="520" width="560" height="92" rx="14" fill="#DDFBF1" stroke="#03775A" stroke-width="2"/>
+  <text x="228" y="544" font-size="15" font-weight="800" fill="#03775A">4  Data layer · models.py (SQLAlchemy ORM) · database.py</text>
+  <g font-size="12.5" fill="#1B1640">
+    <text x="228" y="566">users · sessions · photos · found_reports · lost_reports (saved searches) · claims ·</text>
+    <text x="228" y="584">attempts · cases · case_events · messages · notifications</text>
+    <text x="228" y="602" fill="#03775A" font-weight="700">attempts and case_events are never edited (NFR-14)</text>
+  </g>
+
+  <!-- database -->
+  <g>
+    <path d="M830 540 a70 16 0 0 0 140 0 v62 a70 16 0 0 1 -140 0z" fill="#DDFBF1" stroke="#03775A" stroke-width="2"/>
+    <ellipse cx="900" cy="540" rx="70" ry="16" fill="#B5F0DC" stroke="#03775A" stroke-width="2"/>
+    <text x="900" y="574" text-anchor="middle" font-size="13" font-weight="800" fill="#03775A">Database</text>
+    <text x="900" y="591" text-anchor="middle" font-size="11.5" fill="#1B1640">SQLite (default)</text>
+    <text x="900" y="606" text-anchor="middle" font-size="11.5" fill="#1B1640">or PostgreSQL</text>
+  </g>
+  <line x1="770" y1="566" x2="828" y2="566" stroke="#1B1640" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- gemini -->
+  <rect x="820" y="390" width="160" height="96" rx="14" fill="#FFF5D9" stroke="#8A5A00" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="900" y="414" text-anchor="middle" font-size="13" font-weight="800" fill="#8A5A00">Google Gemini API</text>
+  <text x="900" y="432" text-anchor="middle" font-size="11.5" fill="#1B1640">free tier, optional</text>
+  <text x="900" y="452" text-anchor="middle" font-size="11.5" fill="#1B1640">no key, error or slow:</text>
+  <text x="900" y="468" text-anchor="middle" font-size="11.5" fill="#1B1640">free rules fallback</text>
+  <line x1="756" y1="444" x2="818" y2="444" stroke="#8A5A00" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+  <text x="790" y="430" text-anchor="middle" font-size="10.5" fill="#8A5A00">HTTPS</text>
+
+  <!-- CI / CD -->
+  <rect x="20" y="300" width="150" height="200" rx="14" fill="#F4F4F8" stroke="#B4B0C8"/>
+  <text x="95" y="326" text-anchor="middle" font-size="13" font-weight="800" fill="#1B1640">GitHub</text>
+  <g font-size="11.5" fill="#1B1640" text-anchor="middle">
+    <text x="95" y="350">repository + history</text>
+    <text x="95" y="380" font-weight="700">GitHub Actions</text>
+    <text x="95" y="396">24 pytest tests on</text>
+    <text x="95" y="412">every push</text>
+    <text x="95" y="442" font-weight="700">Render</text>
+    <text x="95" y="458">auto-deploy on push</text>
+    <text x="95" y="474">to main</text>
+  </g>
+  <line x1="170" y1="430" x2="188" y2="430" stroke="#5B5779" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#g)"/>
+
+  <text x="500" y="660" text-anchor="middle" font-size="13" fill="#1B1640"><tspan font-weight="800">Pattern: layered architecture on a client-server split.</tspan> Each layer only calls the layer below it.</text>
+  <text x="500" y="682" text-anchor="middle" font-size="12" fill="#5B5779">Solid arrows: requests at run time · dashed: optional external service and deployment</text>
+</svg>
