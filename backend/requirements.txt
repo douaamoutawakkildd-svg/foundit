@@ -6,3 +6,4 @@ python-multipart==0.0.32
 pillow==13.0.0.post1
 httpx==0.29.0
 tzdata==2026.6
+psycopg[binary]==3.3.10

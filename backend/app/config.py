@@ -13,6 +13,9 @@ FRONTEND_DIR = PROJECT_DIR / "frontend"
 # Database: SQLite file by default. Any SQLAlchemy URL works (for example a free
 # PostgreSQL database from Neon): postgresql+psycopg://user:pass@host/db
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR.parent / 'foundit.db'}")
+for _prefix in ("postgres://", "postgresql://"):   # URLs copied from Neon / Render use these prefixes
+    if DATABASE_URL.startswith(_prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(_prefix):]
 
 # AI: Google Gemini free tier. Without a key, FoundIt uses its free rule-based fallback.
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()

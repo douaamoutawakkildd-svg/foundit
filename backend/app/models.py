@@ -168,7 +168,7 @@ class Message(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     case_id: Mapped[int] = mapped_column(ForeignKey("cases.id"), index=True)
     sender: Mapped[str] = mapped_column(String(10))   # owner | finder | sys
-    text: Mapped[str] = mapped_column(String(400))
+    text: Mapped[str] = mapped_column(Text)
     at: Mapped[int] = mapped_column(BigInteger)
 
 

@@ -1,0 +1,24 @@
+# Render Blueprint: deploys FoundIt on Render's free plan.
+# Render dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: foundit
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: DEMO_MODE
+        value: "1"
+      # Optional, free: a Google AI Studio key turns on the Gemini AI.
+      # Without it FoundIt uses its free rule-based fallback.
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: a free PostgreSQL database (for example Neon) so data survives restarts.
+      - key: DATABASE_URL
+        sync: false
