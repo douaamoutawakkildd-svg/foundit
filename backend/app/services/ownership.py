@@ -11,7 +11,7 @@ from .timeutil import HOUR
 
 MAX_WINDOW = 12 * HOUR      # the owner must give a precise time (a part of a day)
 EARLY_MARGIN = 1 * HOUR     # small mistakes are fine
-LATE_MARGIN = 12 * HOUR     # the item is usually found some hours after it was lost
+LATE_MARGIN = 24 * HOUR     # the item is often found hours (or the next day) after it was lost
 
 
 class InvalidAnswer(ValueError):

@@ -44,10 +44,10 @@ def lost_json(l: LostReport) -> dict:
 def case_json(c: Case, viewer: User) -> dict:
     if viewer.id == c.owner_id:
         role = "owner"
-    elif viewer.id == c.finder_id:
-        role = "finder"
-    else:
+    elif viewer.role == "officer":     # also when the officer logged the item themselves
         role = "officer"
+    else:
+        role = "finder"
     data = {
         "id": c.id, "role": role, "path": c.path, "status": c.status,
         "item": found_full(c.found),

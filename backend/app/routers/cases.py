@@ -17,8 +17,8 @@ def _case(db: DB, user: User, case_id: int, roles=("owner", "finder", "officer")
     c = db.get(Case, case_id)
     if not c:
         raise HTTPException(404, "Case not found.")
-    role = "owner" if user.id == c.owner_id else "finder" if user.id == c.finder_id else \
-        "officer" if user.role == "officer" else None
+    role = "owner" if user.id == c.owner_id else "officer" if user.role == "officer" else \
+        "finder" if user.id == c.finder_id else None
     if role not in roles:
         raise HTTPException(403, "You are not part of this case.")
     return c
