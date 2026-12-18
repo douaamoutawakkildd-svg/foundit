@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FoundIt: Project Description</title>
+<!-- Source of docs/FoundIt_Project_Description.pdf. Edit this file, then print it to PDF (A4, no margins added by the browser). -->
+<style>
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Segoe UI", Arial, sans-serif; font-size: 8.9pt; line-height: 1.38; color: #1d1b33; margin: 0; }
+  h1 { font-size: 17pt; margin: 0; color: #4c1d95; letter-spacing: -0.2px; }
+  .sub { color: #5b5874; font-size: 8.6pt; margin: 2px 0 6px; }
+  .links { font-size: 8.4pt; background: #f4f1fd; border-radius: 6px; padding: 5px 8px; margin-bottom: 6px; }
+  .links b { color: #4c1d95; }
+  h2 { font-size: 10.2pt; color: #4c1d95; margin: 7px 0 2px; border-bottom: 1.2px solid #ddd6fe; padding-bottom: 1px; }
+  p { margin: 0 0 4px; text-align: justify; }
+  ul { margin: 0 0 4px; padding-left: 15px; }
+  li { margin: 0 0 1.5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 2px 0 4px; }
+  th, td { border: 1px solid #ddd6fe; padding: 2.5px 5px; text-align: left; vertical-align: top; }
+  th { background: #f4f1fd; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  figure { margin: 3px 0 2px; text-align: center; }
+  figure img { width: 94%; }
+  figcaption { font-size: 7.8pt; color: #5b5874; }
+  .todo { background: #fff3c4; border: 1px dashed #b7791f; padding: 3px 6px; border-radius: 4px; }
+  .page2 { break-before: page; }
+  code { font-size: 8pt; background: #f4f1fd; padding: 0 2px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<h1>FoundIt: campus lost and found for Al Akhawayn University</h1>
+<div class="sub">CSC 3324 Software Engineering · Dr. Houda Chakiri · Team FoundIT: Douaa, Sara, Fatima Ezzahra</div>
+<div class="links"><b>GitHub:</b> <span class="todo">GITHUB_LINK</span> &nbsp; · &nbsp; <b>Live app:</b> <span class="todo">RENDER_LINK</span> &nbsp; · &nbsp; <b>API docs:</b> live app + <code>/docs</code></div>
+
+<h2>1. Problem statement</h2>
+<p>At AUI, lost items end up scattered between WhatsApp groups, Instagram posts, classroom desks and the Security Office.
+Owners don't know where to look, finders don't know who to give an item to, and posting a photo publicly lets anyone claim
+an item that is not theirs. Our four interviews (students and a professor) confirmed these three pain points: searching takes
+too long, returning an item is uncertain, and privacy is not protected.</p>
+
+<div class="cols">
+<div>
+<h2>2. Target users</h2>
+<ul>
+  <li><b>Owners</b>: students, faculty and staff who lost something on campus and want it back quickly.</li>
+  <li><b>Finders</b>: members of the community who found an item and want to return it without effort or risk.</li>
+  <li><b>Security officers</b> (Building 9): keep items handed in and release them to the right person.</li>
+</ul>
+</div>
+<div>
+<h2>3. Proposed solution</h2>
+<p>A web app (phone and laptop) where every found item is reported once, owners search with four taps, prove ownership by
+answering where and when they lost it, and get the item back either from the Security Office with a pickup code or from the
+finder through a private, anonymous chat. Privacy rules are enforced by the server.</p>
+</div>
+</div>
+
+<h2>4. Main functionalities</h2>
+<table>
+  <tr><th style="width:17%">User</th><th>What they can do</th></tr>
+  <tr><td>Owner</td><td>Search with 4 filters (item, colour, place, time) with the reasons each result fits · "Let AI help" for similar items when nothing fits ·
+    "Notify me when it's found" (saved search <code>LF-xxxx</code>) · ownership check: exact place + day and part of day, 2 attempts then lock ·
+    pickup code <code>FI-xxxx</code> · book a Security Office time slot or chat with the finder · "I can't remember" and "Not mine" options.</td></tr>
+  <tr><td>Finder</td><td>Report an item in under a minute with a photo (AI suggests type and colour, warns about visible names/IDs) · keep it or bring it to the Security Office ·
+    private chat with contact details hidden automatically · confirm the handover by typing the owner's code.</td></tr>
+  <tr><td>Security officer</td><td>Dashboard and code lookup (any format) · receive drop-offs and assign shelves · items in custody, pickups, history · release only with the correct pickup code; cannot read chats.</td></tr>
+  <tr><td>Everyone</td><td>In-app notifications · search results show only the area and the day, never the exact place, time or finder · at most 3 locked claims per person per week.</td></tr>
+</table>
+
+<h2>5. Technology stack</h2>
+<table>
+  <tr><td style="width:17%"><b>Backend</b></td><td>Python 3.13, <b>FastAPI</b> (REST API, automatic OpenAPI docs), Uvicorn, Pydantic v2 for validation, SQLAlchemy 2 ORM</td></tr>
+  <tr><td><b>Database</b></td><td>SQLite by default, PostgreSQL in production through <code>DATABASE_URL</code> (tests pass on both)</td></tr>
+  <tr><td><b>Frontend</b></td><td>HTML, CSS and JavaScript modules served by FastAPI; Lucide icons; no build step</td></tr>
+  <tr><td><b>AI</b></td><td>Google Gemini API (free tier, optional) with a rule-based fallback; Pillow for photo compression and colour estimation</td></tr>
+  <tr><td><b>Quality &amp; delivery</b></td><td><b>Git and GitHub</b> (history, collaboration), pytest (24 tests), GitHub Actions CI on every push, Render free hosting (<code>render.yaml</code>)</td></tr>
+</table>
+
+
+<h2>6. AI integration</h2>
+<p>After our workshop test showed that a chatbot made a simple search slow, and our professor asked whether we were "using AI to solve a problem,
+or just burning tokens", we kept AI only where it saves real work:</p>
+<ul>
+  <li><b>Photo recognition</b> (finder): Gemini reads the photo and suggests the item type, colour and a short description, and warns when a name or ID is visible. The finder can change every suggestion.</li>
+  <li><b>Similar items</b> (owner): only when the filters find nothing exact, Gemini ranks open items by how likely they are the same object (near colours, nearby places, close times) and explains why.</li>
+</ul>
+<p>The AI never decides ownership: that is a rule-based check. Answers are validated against our fixed lists. If there is no key, a timeout (12 s) or an
+error, FoundIt falls back to free rules (Pillow colour estimate and a scoring function), so the app always works; the screen shows which engine was used.</p>
+
+<div style="break-before: page"></div>
+<h2>7. Software architecture</h2>
+<figure>
+  <img src="architecture.png" alt="FoundIt architecture diagram">
+  <figcaption>Figure 1. FoundIt architecture, as implemented in the repository (folder and file names are the real ones).</figcaption>
+</figure>
+<p><b>Pattern: layered architecture on a client-server split.</b> The browser only talks to the server through a REST/JSON API
+(44 endpoints). Inside the FastAPI server, each layer only calls the layer below it: the <b>API layer</b> (<code>routers/</code>, Pydantic
+<code>schemas.py</code>, <code>security.py</code> for sign-in and roles) receives and validates requests; the <b>service layer</b> (<code>services/</code>)
+holds the business rules: matching, the ownership check, the claim/case workflow, contact masking and the AI; <code>serializers.py</code>
+decides what each role may see; the <b>data layer</b> (<code>models.py</code>, SQLAlchemy) stores everything in SQLite or PostgreSQL.</p>
+<p><b>Why this pattern.</b> (1) The rules that matter most (ownership check, privacy, attempt limits) live in one layer that the user interface
+cannot skip, so a modified browser cannot see hidden data. (2) Each layer can be tested alone: our pytest suite tests the rules directly and the
+full scenarios through the API. (3) Changing the database or the AI provider does not touch the business code. (4) It is simple enough for a
+three-person team and one free server; microservices would add deployment and network complexity with no benefit at our scale.</p>
+
+<h2>8. Software usability testing</h2>
+<p><b>Before building:</b> four interviews (each team member ran their own) and a workshop test of the prototype. Findings that changed the design:
+the chatbot was replaced by four tap filters; secret questions written by finders were replaced by where/when questions owners remember; contact
+details are hidden automatically because users fear exposure on social media.</p>
+<p><b>Finished app:</b> think-aloud tests with 5 AUI users on six tasks (find an item, prove ownership, chat, report a found item, save a search,
+release at the Security Office), measuring success, time and errors, followed by the System Usability Scale (protocol in <code>docs/usability-testing.md</code>).
+<span class="todo">RESULTS: replace with your real results, e.g. task success rate, average SUS score, main problems and what you fixed.</span></p>
+
+<h2>9. Team members' contributions</h2>
+<table>
+  <tr><th style="width:20%">Member</th><th>Contribution</th></tr>
+  <tr><td>Douaa</td><td rowspan="3">Each member ran their own interviews and wrote their own scenarios. All other work was done together as a team: requirements and wireframes, persona, prototype and pitch, user testing, implementation (backend, frontend, AI), automated tests, deployment and documentation.</td></tr>
+  <tr><td>Sara</td></tr>
+  <tr><td>Fatima Ezzahra</td></tr>
+</table>
+
+</body>
+</html>
