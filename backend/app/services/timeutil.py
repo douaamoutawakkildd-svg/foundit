@@ -28,7 +28,9 @@ def at(day_ms: int, hour: int, minute: int = 0) -> int:
 
 
 def fmt_time(ms: int) -> str:
-    return datetime.fromtimestamp(ms / 1000, _tz).strftime("%-I:%M %p")
+    # Build the hour by hand: "%-I" (no leading zero) does not work on Windows.
+    d = datetime.fromtimestamp(ms / 1000, _tz)
+    return f"{d.hour % 12 or 12}:{d.strftime('%M %p')}"
 
 
 def day_label(ms: int) -> str:
@@ -37,7 +39,8 @@ def day_label(ms: int) -> str:
         return "Today"
     if d == day_start(n - DAY // 2):
         return "Yesterday"
-    return datetime.fromtimestamp(ms / 1000, _tz).strftime("%a %-d %b")
+    dt = datetime.fromtimestamp(ms / 1000, _tz)
+    return f"{dt.strftime('%a')} {dt.day} {dt.strftime('%b')}"
 
 
 def fmt_when(ms: int) -> str:
