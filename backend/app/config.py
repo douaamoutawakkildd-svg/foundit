@@ -12,7 +12,7 @@ FRONTEND_DIR = PROJECT_DIR / "frontend"
 
 # Database: SQLite file by default. Any SQLAlchemy URL works (for example a free
 # PostgreSQL database from Neon): postgresql+psycopg://user:pass@host/db
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR.parent / 'foundit.db'}")
+DATABASE_URL = os.getenv("DATABASE_URL") or f"sqlite:///{BASE_DIR.parent / 'foundit.db'}"   # empty value -> SQLite
 for _prefix in ("postgres://", "postgresql://"):   # URLs copied from Neon / Render use these prefixes
     if DATABASE_URL.startswith(_prefix):
         DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(_prefix):]
